@@ -240,3 +240,33 @@ p{margin:0}
   .paper{padding:16px}
   .stamp{width:70px;height:70px;font-size:7px}
 }
+
+/* конструктор обслуживания */
+.mk{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,3vw,40px);align-items:start}
+.mk__list{display:grid;gap:10px}
+.mk__item{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--line2);
+  background:var(--white);padding:14px 16px;cursor:pointer;transition:.2s}
+.mk__item:hover{border-color:var(--acc)}
+.mk__item.on{border-color:var(--acc);background:var(--acc-l)}
+.mk__item input{appearance:none;width:18px;height:18px;border:1px solid var(--line2);background:#fff;margin:2px 0 0;cursor:pointer;position:relative;flex:0 0 18px}
+.mk__item input:checked{background:var(--acc);border-color:var(--acc)}
+.mk__item input:checked::after{content:"";position:absolute;left:5px;top:2px;width:6px;height:10px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(40deg)}
+.mk__item b{display:block;font:600 15px/1.35 var(--ff-b)}
+.mk__item span{display:block;font-size:13.2px;color:var(--ink2);margin-top:3px}
+.mk__out{border:1px solid var(--line2);background:var(--white);padding:clamp(16px,2.4vw,26px);position:sticky;top:96px}
+.mk__out h3{margin-bottom:12px}
+.mk__sum{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.2px;color:var(--ink2)}
+.mk__sum li{padding-left:18px;position:relative}
+.mk__sum li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:5px;border-left:1.6px solid var(--acc);border-bottom:1.6px solid var(--acc);transform:rotate(-45deg)}
+.mk__price{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font:600 15px/1.4 var(--ff-b)}
+.mk__price small{display:block;font:400 12.6px/1.5 var(--ff-b);color:var(--mute);margin-top:4px}
+
+/* цикл */
+.cycle{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--line2);background:var(--white)}
+.cycle div{padding:clamp(14px,2vw,22px);border-right:1px solid var(--line);position:relative}
+.cycle div:last-child{border-right:0}
+.cycle b{display:block;font:600 11px/1 var(--ff-b);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:9px}
+.cycle h4{font:600 15.5px/1.3 var(--ff-d);margin:0 0 6px}
+.cycle p{font-size:13.4px;color:var(--ink2)}
+@media(max-width:960px){.mk{grid-template-columns:1fr}.mk__out{position:static}}
+@media(max-width:700px){.cycle div{border-right:0;border-bottom:1px solid var(--line)}.cycle div:last-child{border-bottom:0}}

@@ -64,4 +64,36 @@
   }
   tb.forEach(function(b,i){b.addEventListener("click",function(){setTerm(i)})});
   if(tb.length) setTerm(0);
+  /* конструктор обслуживания */
+  var MK=[
+    ["Ведение учёта","Операции, банк, первичные документы — текущий учёт."],
+    ["Отчётность","Подготовка и сдача отчётности, сверки."],
+    ["Зарплата","Расчёт заработной платы, начисления и удержания."],
+    ["Кадры","Кадровые документы, приём и увольнение, оформление."],
+    ["Первичные документы","Оформление и восстановление первички."],
+    ["Восстановление учёта","Если учёт запущен и нужно привести документы в порядок."],
+    ["Консультации","Вопросы по учёту и отчётности по ходу работы."]
+  ];
+  var mItems=$$(".mk__item"), mSum=$("#mkSum"), mNote=$("#mkNote");
+  function updMk(){
+    var picked=[];
+    mItems.forEach(function(it){
+      var cb=$("input",it), on=cb&&cb.checked;
+      it.classList.toggle("on",!!on);
+      if(on) picked.push(it.getAttribute("data-title"));
+    });
+    if(mSum){
+      mSum.innerHTML = picked.length
+        ? picked.map(function(t){return "<li>"+t+"</li>"}).join("")
+        : "<li>Ничего не выбрано — отметьте, что нужно вести</li>";
+    }
+    if(mNote) mNote.textContent = picked.length
+      ? "Стоимость — по договору: зависит от объёма операций, сотрудников и набора услуг."
+      : "Отметьте услуги слева — покажем набор и что он закрывает.";
+  }
+  mItems.forEach(function(it){
+    var cb=$("input",it);
+    if(cb) cb.addEventListener("change",updMk);
+  });
+  if(mItems.length) updMk();
 })();
